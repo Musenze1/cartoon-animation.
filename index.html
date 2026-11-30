@@ -7,7 +7,7 @@
   <style>
     body {
       margin: 0;
-      padding: 10px;
+      padding: 12px;
       background-color: #121212;
       display: flex;
       flex-direction: column;
@@ -16,6 +16,7 @@
       min-height: 100vh;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: white;
+      box-sizing: border-box;
     }
 
     /* Live Timer Header */
@@ -51,6 +52,7 @@
       border-radius: 0 0 8px 8px;
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      cursor: pointer;
     }
 
     svg {
@@ -62,20 +64,17 @@
 
     /* Subtitle Box */
     .subtitle-box {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 90%;
-      background: rgba(0, 0, 0, 0.85);
+      width: 100%;
+      max-width: 800px;
+      margin-top: 10px;
+      background: #1e1e1e;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 6px;
+      padding: 12px 16px;
+      border-radius: 8px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.4;
       border-left: 4px solid #ffeb3b;
-      min-height: 24px;
       box-sizing: border-box;
     }
 
@@ -89,23 +88,28 @@
     /* Controls */
     .controls {
       margin-top: 16px;
+      width: 100%;
+      max-width: 800px;
       display: flex;
-      gap: 12px;
+      justify-content: center;
     }
 
     button {
-      padding: 12px 24px;
-      font-size: 16px;
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 24px;
+      font-size: 17px;
       font-weight: bold;
       background-color: #2a9d8f;
       color: white;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     }
 
-    button:hover {
+    button:active {
+      transform: scale(0.98);
       background-color: #21867a;
     }
 
@@ -140,7 +144,7 @@
     <span class="timer-badge" id="timer-display">00.0s / 20.0s</span>
   </div>
 
-  <div class="stage-container">
+  <div class="stage-container" onclick="playScene()">
     <svg viewBox="0 0 800 400" xmlns="http://w3.org">
       
       <!-- ================= BACKGROUND ================= -->
@@ -195,13 +199,11 @@
 
       <!-- ================= POLICE OFFICER (LEFT) ================= -->
       <g id="officer" transform="translate(30, 115)">
-        <!-- Torso -->
         <path d="M10,150 L95,150 L110,285 L0,285 Z" fill="#2b2d42" stroke="#111" stroke-width="2" />
         <rect x="55" y="185" width="25" height="30" fill="#1d1e2c" stroke="#111" />
         <circle cx="88" cy="175" r="3" fill="#ffd166" />
         <circle cx="88" cy="200" r="3" fill="#ffd166" />
 
-        <!-- Head Group -->
         <g id="officer-head">
           <path d="M25,40 Q85,35 95,85 Q105,105 90,115 Q85,145 45,145 Q15,145 20,90 Z" fill="#6e4f43" stroke="#222" stroke-width="2" />
           <path d="M92,82 Q115,88 95,102" fill="#6e4f43" stroke="#222" stroke-width="2" />
@@ -210,17 +212,14 @@
             <ellipse cx="78" cy="76" rx="9" ry="6" fill="#ffffff" stroke="#222" stroke-width="1.5" />
             <circle cx="80" cy="76" r="3.5" fill="#111" />
           </g>
-          <!-- Officer Mouth -->
           <path id="officer-mouth" d="M68,118 Q82,115 92,118 Q85,130 68,118 Z" fill="#ffffff" stroke="#222" stroke-width="1.5" />
           
-          <!-- Police Cap -->
           <path d="M5,42 Q50,15 105,38 L95,55 L15,55 Z" fill="#1d1e2c" stroke="#111" stroke-width="2" />
           <path d="M65,50 Q105,48 118,58 Q95,65 65,55 Z" fill="#111111" />
           <circle cx="82" cy="32" r="4" fill="#ffd166" />
           <circle cx="85" cy="43" r="5" fill="#ffd166" />
         </g>
 
-        <!-- Pointing Arm -->
         <g id="pointing-arm">
           <rect x="40" y="160" width="60" height="32" rx="8" fill="#2b2d42" stroke="#111" stroke-width="2" />
           <rect x="95" y="167" width="85" height="18" rx="6" fill="#6e4f43" stroke="#222" stroke-width="2" />
@@ -230,26 +229,21 @@
 
       <!-- ================= MUSENZE (MAN IN RED SHIRT) ================= -->
       <g id="musenze" transform="translate(650, 125)" opacity="0">
-        <!-- Name Tag above head -->
         <rect x="25" y="-12" width="80" height="20" rx="4" fill="rgba(0,0,0,0.6)" />
         <text x="65" y="2" fill="#ffeb3b" font-size="12" font-weight="bold" text-anchor="middle">MUSENZE</text>
 
-        <!-- Red Shirt Body -->
         <path d="M25,135 L115,135 L135,275 L10,275 Z" fill="#d90429" stroke="#222" stroke-width="2" />
         <polygon points="50,135 65,165 40,155" fill="#ef233c" stroke="#222" stroke-width="1.5" />
         <polygon points="85,135 65,165 95,155" fill="#ef233c" stroke="#222" stroke-width="1.5" />
         
-        <!-- Arm -->
         <path id="musenze-arm" d="M105,145 Q135,195 110,245 L75,235 Q95,195 85,160 Z" fill="#d90429" stroke="#222" stroke-width="2" />
 
-        <!-- Handcuffs (Hidden until arrest) -->
         <g id="handcuffs" opacity="0">
           <circle cx="45" cy="215" r="11" fill="none" stroke="#d9d9d9" stroke-width="4" />
           <circle cx="72" cy="215" r="11" fill="none" stroke="#d9d9d9" stroke-width="4" />
           <line x1="56" y1="215" x2="61" y2="215" stroke="#d9d9d9" stroke-width="3" />
         </g>
 
-        <!-- Head Group -->
         <g id="musenze-head">
           <path d="M35,30 Q95,25 100,80 Q100,135 60,135 Q25,135 28,80 Z" fill="#a87554" stroke="#222" stroke-width="2" />
           <path d="M30,45 Q30,15 70,15 Q105,15 102,55 Q95,35 70,32 Q45,30 30,45 Z" fill="#111111" />
@@ -261,3 +255,170 @@
             <ellipse cx="78" cy="68" rx="8" ry="5" fill="#ffffff" stroke="#222" stroke-width="1.5" />
             <circle cx="76" cy="68" r="3" fill="#111" />
           </g>
+          <path id="musenze-mouth" d="M46,112 Q60,108 74,112 Q60,124 46,112 Z" fill="#ffffff" stroke="#222" stroke-width="1.5" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Subtitle Box (Now cleanly outside SVG) -->
+  <div class="subtitle-box" id="subtitle">
+    Tap <strong>"Play Scene with Sound"</strong> below to start the 20s animation.
+  </div>
+
+  <div class="controls">
+    <button onclick="playScene()">🔊 Play Scene with Sound (20s)</button>
+  </div>
+
+  <script src="https://cloudflare.com"></script>
+  <script>
+    const tl = gsap.timeline();
+    let timerInterval = null;
+    const TOTAL_DURATION = 20.0;
+
+    function speakLine(speakerName, spokenText, subtitleText, mouthId, pitch, rate) {
+      const subBox = document.getElementById("subtitle");
+      subBox.innerHTML = `<span class="speaker-name">${speakerName}:</span> "${subtitleText}"`;
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      utterance.volume = 1.0;
+      utterance.pitch = pitch;
+      utterance.rate = rate;
+
+      const mouthEl = document.getElementById(mouthId);
+
+      utterance.onstart = () => {
+        if (mouthEl) mouthEl.classList.add("is-talking");
+      };
+
+      utterance.onend = () => {
+        if (mouthEl) mouthEl.classList.remove("is-talking");
+      };
+
+      utterance.onerror = () => {
+        if (mouthEl) mouthEl.classList.remove("is-talking");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startAccurateTimer() {
+      clearInterval(timerInterval);
+      const startTime = performance.now();
+      const timerDisplay = document.getElementById("timer-display");
+
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        if (elapsed >= TOTAL_DURATION) {
+          timerDisplay.textContent = `${TOTAL_DURATION.toFixed(1)}s / ${TOTAL_DURATION.toFixed(1)}s`;
+          clearInterval(timerInterval);
+        } else {
+          timerDisplay.textContent = `${elapsed.toFixed(1)}s / ${TOTAL_DURATION.toFixed(1)}s`;
+        }
+      }, 100);
+    }
+
+    function playScene() {
+      tl.clear();
+      window.speechSynthesis.cancel();
+      document.getElementById("officer-mouth").classList.remove("is-talking");
+      document.getElementById("musenze-mouth").classList.remove("is-talking");
+
+      startAccurateTimer();
+
+      gsap.set("#car", { x: 850, y: 175 });
+      gsap.set("#officer", { x: 30, y: 115 });
+      gsap.set("#pointing-arm", { rotation: 65, svgOrigin: "55 175" });
+      gsap.set("#musenze", { x: 640, y: 125, opacity: 0 });
+      gsap.set("#handcuffs", { opacity: 0 });
+      document.getElementById("subtitle").innerHTML = "<em>Musenze approaches the police checkpoint...</em>";
+
+      // 0.0s - 2.0s: Car drives in
+      tl.to("#car", {
+        x: 450,
+        duration: 2.0,
+        ease: "power2.out"
+      }, 0)
+
+      // 2.0s - 2.8s: Musenze steps out
+      .to("#musenze", {
+        x: 560,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power1.out"
+      }, 2.0)
+
+      // 2.5s: Officer stops Musenze and asks where he is coming from
+      .to("#pointing-arm", {
+        rotation: 0,
+        duration: 0.5,
+        ease: "back.out(1.7)"
+      }, 2.5)
+      .call(() => {
+        speakLine(
+          "Police Officer",
+          "Oga stop there! Park well! Where you day come from this time?",
+          "Oga stop there! Park well! Where you dey come from dis time?",
+          "officer-mouth",
+          0.75,
+          0.95
+        );
+      }, null, 2.6)
+
+      // 7.8s: Musenze challenges the officer
+      .to("#musenze-head", {
+        rotation: -4,
+        svgOrigin: "60 135",
+        duration: 0.3,
+        yoyo: true,
+        repeat: 5
+      }, 7.8)
+      .call(() => {
+        speakLine(
+          "Musenze",
+          "Officer, you no get right to ask me that kind question! Wetin I do?",
+          "Officer, you no get right to ask me dat kind question! Wetin I do?",
+          "musenze-mouth",
+          1.15,
+          1.0
+        );
+      }, null, 7.8)
+
+      // 13.5s: Officer walks over and arrests Musenze
+      .to("#officer", {
+        x: 340,
+        duration: 1.4,
+        ease: "power1.inOut"
+      }, 13.5)
+      .to("#pointing-arm", {
+        rotation: 25,
+        duration: 0.5
+      }, 14.5)
+      .to("#handcuffs", {
+        opacity: 1,
+        duration: 0.4
+      }, 15.0)
+      .call(() => {
+        speakLine(
+          "Police Officer",
+          "Oh, you day challenge law? You are under arrest! Enter back motor now!",
+          "Oh, you dey challenge law? You are under arrest! Enter back motor now!",
+          "officer-mouth",
+          0.70,
+          0.95
+        );
+      }, null, 13.8)
+
+      // 18.0s - 20.0s: Officer escorts Musenze back
+      .to(["#officer", "#musenze"], {
+        x: "+=60",
+        duration: 1.8,
+        ease: "power1.inOut"
+      }, 18.0);
+    }
+  </script>
+
+</body>
+</html>
